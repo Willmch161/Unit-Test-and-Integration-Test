@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Search</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="site-brand">
+                <div class="logo">JobVibes</div>
+                <div class="muted">Find your next role</div>
+            </div>
+            <div class="search-row">
+                <form method="GET" action="/" style="display:flex;width:100%;gap:8px">
+                    <input name="q" placeholder="Job title, keywords, or company" style="flex:2">
+                    <input name="l" placeholder="Location" style="flex:1">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <% // initialize locals with safe defaults to avoid ReferenceErrors %>
+            <% total = (typeof total !== 'undefined') ? total : (typeof jobs !== 'undefined' && jobs ? jobs.length : 0); %>
+                <% page = (typeof page !== 'undefined') ? page : 1; %>
+                    <% perPage = (typeof perPage !== 'undefined') ? perPage : 10; %>
+                        <% q = (typeof q !== 'undefined') ? q : ''; %>
+                            <% l = (typeof l !== 'undefined') ? l : ''; %>
+                                <% error = (typeof error !== 'undefined') ? error : null; %>
+                                    <% // build base query and pagination URLs to avoid complex inline expressions in attributes %>
+                                        <% const baseQuery = '?q=' + encodeURIComponent(q||'') + '&l=' + encodeURIComponent(l||'') + '&page='; %>
+                                            <% const lastPage = Math.max(1, Math.ceil((total||0)/perPage)); %>
+                                                <% const prevUrl = baseQuery + Math.max(1, page - 1); %>
+                                                    <% const nextUrl = baseQuery + Math.min(lastPage, page + 1); %>
+                                                        <div class="top-controls">
+                                                            <h2>Jobs</h2>
+                                                            <div class="muted">Showing
+                                                                <%= (typeof total !== 'undefined' && total !== null) ? total : (Array.isArray(jobs) ? jobs.length : 0) %> jobs</div>
+                                                        </div>
+
+                                                        <div class="layout">
+                                                            <aside class="filters">
+                                                                <h4>Filters</h4>
+                                                                <label><input type="checkbox"> Remote</label><br>
+                                                                <label><input type="checkbox"> Full-time</label><br>
+                                                                <label><input type="checkbox"> Part-time</label><br>
+                                                                <hr>
+                                                                <h4>Sort</h4>
+                                                                <select onchange="this.form?.submit()">
+                    <option>Relevance</option>
+                    <option>Date posted</option>
+                </select>
+                                                            </aside>
+
+                                                            <section>
+                                                                <div class="jobs-list">
+                                                                    <% if (error) { %>
+                                                                        <div class="no-results">
+                                                                            <%= error %>
+                                                                        </div>
+                                                                        <% } else if (!jobs || jobs.length === 0) { %>
+                                                                            <div class="no-results">No jobs found.</div>
+                                                                            <% } %>
+                                                                                <% jobs.forEach(job => { %>
+                                                                                    <article class="job-card">
+                                                                                        <div>
+                                                                                            <h3>
+                                                                                                <a href="/job/<%= job.id %>" style="color:inherit;text-decoration:none">
+                                                                                                    <%= job.title %>
+                                                                                                </a>
+                                                                                            </h3>
+                                                                                            <div class="meta">
+                                                                                                <%= job.company %> • <span class="muted"><%= job.location %></span></div>
+                                                                                            <p class="muted" style="margin-top:8px;">
+                                                                                                <%= job.description ? job.description.substring(0,140) + (job.description.length>140? '...':'') : '' %>
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <div class="cta">
+                                                                                            <div class="pill">Apply</div>
+                                                                                        </div>
+                                                                                    </article>
+                                                                                    <% }) %>
+                                                                </div>
+
+                                                                <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;align-items:center">
+                                                                    <% if (page > 1) { %>
+                                                                        <a href="<%= prevUrl %>">← Previous</a>
+                                                                        <% } %>
+                                                                            <div class="muted">Page
+                                                                                <%= page %> of
+                                                                                    <%= lastPage %>
+                                                                            </div>
+                                                                            <% if (page < lastPage) { %>
+                                                                                <a href="<%= nextUrl %>">Next →</a>
+                                                                                <% } %>
+                                                                </div>
+                                                        </div>
+                                                        </section>
+                                                        </div>
+    </main>
+</body>
+
+</html>

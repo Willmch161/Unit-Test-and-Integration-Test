@@ -1,0 +1,165 @@
+/* Simple Indeed-like styles */
+
+:root {
+    --accent: #0077b5;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --bg: #f3f4f6;
+    --max-width: 1100px;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: #111;
+    margin: 0
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 24px auto;
+    padding: 0 16px
+}
+
+.site-header {
+    background: #fff;
+    padding: 18px 0;
+    border-bottom: 1px solid #e6e6e6
+}
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.logo {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 20px
+}
+
+.search-row {
+    display: flex;
+    margin-top: 12px;
+    gap: 8px
+}
+
+.search-row input,
+.search-row select {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff
+}
+
+.search-row button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 4px;
+    cursor: pointer
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    margin-top: 20px
+}
+
+.filters {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6
+}
+
+.filters h4 {
+    margin: 0 0 12px 0
+}
+
+.jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.job-card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px
+}
+
+.job-card .meta {
+    color: var(--muted);
+    font-size: 13px
+}
+
+.job-card h3 {
+    margin: 0;
+    font-size: 18px
+}
+
+.job-card .cta {
+    align-self: center
+}
+
+.job-detail {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #eef2ff;
+    color: var(--accent);
+    border-radius: 999px;
+    font-size: 12px
+}
+
+.muted {
+    color: var(--muted)
+}
+
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px
+}
+
+.no-results {
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--muted)
+}
+
+@media(max-width:800px) {
+    .layout {
+        grid-template-columns: 1fr
+    }
+    .filters {
+        order: 2
+    }
+    .search-row {
+        flex-direction: column
+    }
+    .site-brand {
+        justify-content: center
+    }
+}
